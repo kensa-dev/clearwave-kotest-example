@@ -50,7 +50,8 @@ object ProjectConfig : AbstractProjectConfig() {
 }
 ```
 
-`ClearwaveKotestListener` comes first so Kensa is configured before `KensaKotestListener` initialises it. It is a
+`ClearwaveKotestListener` comes first because Kensa reads a few settings (its ANTLR parser options) only once, when
+`KensaKotestListener` initialises it. `ClearwaveKotestListener` is a
 `BeforeProjectListener` and `AfterProjectListener`: fixtures, captured outputs and Kensa settings are registered and
 the stubs and services start in `beforeProject()`, then stop in `afterProject()`. The ports, stubs, services and
 HTTP client live in the `ClearwaveEnvironment` object.
